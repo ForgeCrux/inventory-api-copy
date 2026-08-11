@@ -1,0 +1,125 @@
+{
+  "info" : {
+    "name" : "inventory-api Postman Collection",
+    "description" : "Sample API spec for inventory proxy generation\n\nOpenAPI version: 1.0.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://api.example.com/inventory",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "sku",
+    "value" : "",
+    "type" : "string"
+  } ],
+  "item" : [ {
+    "name" : "List inventory items",
+    "request" : {
+      "method" : "GET",
+      "description" : "List inventory items\n\nResponses:\n- 200: Success\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/items",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "items" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Create inventory item",
+    "request" : {
+      "method" : "POST",
+      "description" : "Create inventory item\n\nResponses:\n- 201: Created\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/items",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "items" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get item by SKU",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get item by SKU\n\nResponses:\n- 200: Success\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/items/:sku",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "items", ":sku" ],
+        "variable" : [ {
+          "key" : "sku",
+          "value" : "{{sku}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "List warehouses",
+    "request" : {
+      "method" : "GET",
+      "description" : "List warehouses\n\nResponses:\n- 200: Success\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/warehouses",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "warehouses" ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Transfer stock",
+    "request" : {
+      "method" : "POST",
+      "description" : "Transfer stock\n\nResponses:\n- 201: Created\n- 400: Bad Request\n- 401: Unauthorized\n- 404: Not Found\n- 500: Internal Server Error",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/stock/transfers",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "stock", "transfers" ]
+      }
+    },
+    "response" : [ ]
+  } ]
+}
